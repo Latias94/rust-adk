@@ -1,0 +1,42 @@
+app_name: rust-adk-auto-flow-demo
+
+run_config:
+  streaming_mode: None
+  max_llm_calls: 8
+  custom_metadata: null
+
+plugins:
+  - basic_telemetry
+
+root_agent:
+  name: entry
+  description: "Entry agent that routes requests to planner / writer via transfer_to_agent."
+  instruction: >
+    你是入口 Agent，负责理解用户需求，并在需要时把任务转交给合适的子 Agent。
+    - 当用户希望制定学习或计划类方案时，请调用 `transfer_to_agent` 把任务交给 `planner`。
+    - 当已经有较为完整的计划，只需要润色表达时，请调用 `transfer_to_agent` 把任务交给 `writer`。
+    在确定目标 Agent 前，请用中文简要说明你的判断理由。
+  tools:
+    - transfer_to_agent
+  sub_agents:
+    - name: planner
+      description: "Planner agent that decomposes tasks into step-by-step plans."
+      instruction: >
+        你是规划专家，负责把用户需求拆解成清晰的分步计划。
+        - 首先用简短的中文总结用户目标。
+        - 然后给出编号清晰的步骤列表。
+        如果用户后续需要更自然的长文表述，请调用 `transfer_to_agent` 把任务交给 `writer`，
+        并在工具参数中传递你整理好的计划文本。
+      tools:
+        - transfer_to_agent
+      sub_agents: []
+    - name: writer
+      description: "Writer agent that turns plans into polished, user-facing text."
+      instruction: >
+        你是写作专家，负责把已有的计划或要点整理成自然、流畅的中文长文。
+        - 优先根据上游 Agent 提供的计划内容组织文章结构。
+        - 使用友好、易懂的口吻，必要时添加例子。
+        如果没有上游计划，请根据用户输入自行整理要点后输出。
+      tools: []
+      sub_agents: []
+

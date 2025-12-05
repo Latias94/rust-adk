@@ -1,0 +1,20 @@
+app_name: rust-adk-yaml-demo
+
+run_config:
+  streaming_mode: None
+  max_llm_calls: 4
+  custom_metadata: null
+
+plugins:
+  - basic_telemetry
+
+root_agent:
+  name: root
+  description: "Root agent loaded from YAML spec"
+  instruction: >
+    你是一个简单的助手，从 YAML 配置中构建而来。
+    你可以调用 `echo` 工具来复述用户输入，并在必要时用自然语言解释结果。
+  tools:
+    - echo
+  sub_agents: []
+

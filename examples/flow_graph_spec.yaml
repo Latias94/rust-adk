@@ -1,0 +1,25 @@
+name: rust-study-plan-graph
+steps:
+  - name: clarify_goal
+    input: >
+      我的学习目标是：三天内入门 Rust，目标是能读懂简单的开源项目代码。
+      请先帮我用 1-2 句话重新表述这个目标，并补充你认为需要澄清的地方（如果有）。
+
+  - name: outline_plan
+    input: >
+      在前一步的基础上，请帮我给出一个为期 3 天的 Rust 学习计划大纲，
+      每天给出 2-3 个关键任务即可，不需要展开细节。
+
+  - name: detailed_plan
+    input: >
+      现在请基于刚才的大纲（{{step:outline_plan}}），输出一个详细的三天学习计划，
+      每天包括具体任务、参考资料建议和注意事项。
+
+edges:
+  - from: clarify_goal
+    to: outline_plan
+  - from: outline_plan
+    to: detailed_plan
+
+entry: clarify_goal
+

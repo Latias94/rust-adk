@@ -1,0 +1,40 @@
+[package]
+name = "rust-adk"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-trait = "0.1"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = { version = "0.8", features = ["derive"] }
+async-stream = "0.3"
+thiserror = "1"
+tracing = "0.1"
+uuid = { version = "1", features = ["v4", "serde"] }
+petgraph = "0.8.3"
+twoway = "0.2"
+base64 = "0.22"
+
+# 可选依赖：仅在启用 `web-tools` 功能时用于实现内置的网页抓取工具
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"], optional = true }
+
+# Tokio 仅用于异步运行时和示例，不强绑定具体运行方式
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "io-std", "io-util"], optional = true }
+
+# 核心 LLM 接入库，按照用户要求固定到 0.11.0-beta.3
+siumai = { version = "0.11.0-beta.3", default-features = true }
+
+[features]
+default = []
+# 启用内置 tokio 运行时（例如示例或简单二进制）
+runtime-tokio = ["tokio"]
+# 启用内置的 Web 相关工具（例如 `load_web_page`），会引入 `reqwest` 及其依赖
+web-tools = ["reqwest"]
+
+[dev-dependencies]
+# 仅用于示例：加载 .env 和简单日志输出
+dotenvy = "0.15"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+serde_yaml = "0.9"

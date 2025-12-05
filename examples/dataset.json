@@ -1,0 +1,8 @@
+{
+  "name": "rust-basic-qa",
+  "samples": [
+    { "id": "greeting", "input": "用一句话介绍一下 Rust。" },
+    { "id": "ownership", "input": "用简单的例子解释一下 Rust 的所有权。" },
+    { "id": "error-handling", "input": "简要说明在 Rust 中如何处理错误。" }
+  ]
+}
